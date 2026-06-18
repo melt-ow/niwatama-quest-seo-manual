@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>にわたまくえすと｜SEOで当てる 題材決定マニュアル</title>
+<style>
+  :root{
+    --yolk:#f6b500;        /* 黄身 */
+    --yolk-deep:#e08a00;
+    --ink:#2a2622;
+    --sub:#6b645c;
+    --line:#ece6dc;
+    --paper:#fffdf8;
+    --card:#ffffff;
+    --soft:#fdf6e6;
+    --good:#2e9e5b;
+    --bad:#d2563f;
+    --shadow:0 2px 14px rgba(120,90,20,.07);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",-apple-system,"BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85; font-size:15px; letter-spacing:.01em;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 22px 90px;}
+
+  /* header */
+  header{
+    background:linear-gradient(135deg,#fff6dd 0%,#ffffff 70%);
+    border-bottom:3px solid var(--yolk);
+    padding:46px 22px 40px;
+  }
+  .header-inner{max-width:860px;margin:0 auto;}
+  .egg{display:inline-block;background:var(--yolk);color:#fff;font-weight:800;
+    border-radius:999px;padding:5px 15px;font-size:12.5px;letter-spacing:.08em;}
+  h1{font-size:27px;margin:16px 0 8px;line-height:1.4;font-weight:800;}
+  .lede{color:var(--sub);font-size:14.5px;margin:0;max-width:640px;}
+  .principle{
+    margin-top:24px;background:var(--ink);color:#fff;border-radius:14px;
+    padding:18px 22px;font-weight:700;font-size:15.5px;line-height:1.7;
+  }
+  .principle b{color:var(--yolk);}
+
+  /* section */
+  section{margin-top:46px;}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .sec-num{flex:none;width:34px;height:34px;border-radius:9px;background:var(--yolk);
+    color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px;}
+  h2{font-size:20px;margin:0;font-weight:800;}
+  .sec-note{color:var(--sub);font-size:13.5px;margin:4px 0 22px 46px;}
+
+  /* table-ish rows for 土台 */
+  .row{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .row .idx{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);
+    color:var(--yolk-deep);font-weight:800;display:grid;place-items:center;font-size:13px;border:1.5px solid var(--yolk);}
+  .row .body{flex:1;}
+  .row .ttl{font-weight:700;margin:0 0 3px;}
+  .row .why{color:var(--sub);font-size:13px;margin:0;}
+  .badge{flex:none;align-self:flex-start;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .b-done{background:#e8f6ec;color:var(--good);}
+  .b-todo{background:#fdece4;color:var(--bad);}
+  .b-check{background:#fff3d6;color:var(--yolk-deep);}
+
+  /* vertical flow for 5 steps */
+  .flow{position:relative;margin-left:6px;padding-left:34px;}
+  .flow::before{content:"";position:absolute;left:14px;top:8px;bottom:30px;width:2px;
+    background:linear-gradient(var(--yolk),#f3dca0);}
+  .step{position:relative;margin-bottom:16px;}
+  .step .dot{position:absolute;left:-34px;top:2px;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--yolk);color:var(--yolk-deep);
+    font-weight:800;display:grid;place-items:center;font-size:13px;z-index:1;}
+  .step .panel{background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:14px 18px;box-shadow:var(--shadow);}
+  .step.key .panel{border-color:var(--yolk);background:var(--soft);}
+  .step h3{margin:0 0 5px;font-size:15.5px;font-weight:800;}
+  .step ul{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:13.5px;}
+  .step ul li{margin:2px 0;}
+  .tag-key{display:inline-block;font-size:10.5px;font-weight:800;background:var(--yolk);
+    color:#fff;padding:1px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;}
+  .goal{margin-top:8px;text-align:center;background:var(--ink);color:#fff;border-radius:13px;
+    padding:16px;font-weight:800;font-size:16px;}
+  .goal .star{color:var(--yolk);}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:13px;
+    overflow:hidden;box-shadow:var(--shadow);font-size:13.5px;}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--soft);font-weight:700;color:var(--ink);font-size:12.5px;}
+  tr:last-child td{border-bottom:none;}
+  .ok{color:var(--good);font-weight:800;}
+  .ng{color:var(--bad);font-weight:800;}
+  .pri{font-weight:800;color:var(--yolk-deep);}
+  .num{font-weight:800;color:var(--yolk-deep);white-space:nowrap;}
+
+  /* callouts */
+  .note{background:var(--soft);border-left:4px solid var(--yolk);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin-top:18px;font-size:13.5px;}
+  .note b{color:var(--yolk-deep);}
+
+  footer{margin-top:54px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--sub);font-size:12px;text-align:center;}
+
+  @media print{
+    body{font-size:11.5px;} header{padding:24px;}
+    .row,.step .panel,table{box-shadow:none;}
+    section{margin-top:26px;page-break-inside:avoid;}
+  }
+  @media(max-width:520px){
+    .row{flex-wrap:wrap;} h1{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="egg">🥚 にわたまくえすと｜SEO運用マニュアル</span>
+    <h1>「記事の題材」を決めるまでの流れ</h1>
+    <p class="lede">題材は思いつきで選ぶものではなく、需要と競合のフィルタを通過した結果として決まります。当たる記事を量産するための、題材決定までの手順書です。</p>
+    <div class="principle">
+      原則：題材は「思いついた順」ではなく <b>「フィルタを通過した順」</b> で決まる。<br>
+      アイデア起点だと強い競合に当たって埋もれる。
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 全体像 -->
+  <section>
+    <div class="sec-head"><div class="sec-num">◎</div><h2>全体像</h2></div>
+    <p class="sec-note">土台は最初に1回だけ。そのうえで②の5ステップを題材を決めるたびに毎回回す。</p>
+    <table>
+      <tr><td style="text-align:center;font-weight:800;background:var(--soft);">① 土台づくり<br><span style="font-weight:400;font-size:12px;color:var(--sub);">最初の1回</span></td>
+      <td style="text-align:center;font-size:20px;color:var(--yolk);">→</td>
+      <td style="text-align:center;font-weight:800;">② 5ステップ<br><span style="font-weight:400;font-size:12px;color:var(--sub);">題材を決めるたび毎回</span></td>
+      <td style="text-align:center;font-size:20px;color:var(--yolk);">→</td>
+      <td style="text-align:center;font-weight:800;background:var(--soft);">★ 題材確定</td></tr>
+    </table>
+  </section>
+
+  <!-- ① 土台 -->
+  <section>
+    <div class="sec-head"><div class="sec-num">1</div><h2>最初に1回だけやる土台</h2></div>
+    <p class="sec-note">これが無いと「当たったか」を判断できない。題材を考え始める前に整える。</p>
+
+    <div class="row">
+      <div class="idx">1</div>
+      <div class="body">
+        <p class="ttl">運営者情報・カテゴリ設計</p>
+        <p class="why">誰が何を探究するメディアかを明文化（プロフィール／運営方針ページ）。探究系は「誰が確かめたか」が信頼性（E-E-A-T）に効く。</p>
+      </div>
+      <span class="badge b-check">要確認</span>
+    </div>
+
+    <div class="row">
+      <div class="idx">2</div>
+      <div class="body">
+        <p class="ttl">計測基盤を設置</p>
+        <p class="why">Google Search Console ＋ GA4 ＋ サイトマップ送信 ＋ 順位チェッカー。これが無いと「当たったか」を判定できず、最速のリライトが回せない。</p>
+      </div>
+      <span class="badge b-todo">最優先</span>
+    </div>
+
+    <div class="row">
+      <div class="idx">3</div>
+      <div class="body">
+        <p class="ttl">攻めるクラスター（領域）の決定</p>
+        <p class="why">題材をバラ撒かず塊で出すための「枠」を先に固める。 → 第1クラスター＝<b>身近な“お店・機械・仕組み”の裏側</b>を選定済み。</p>
+      </div>
+      <span class="badge b-done">済</span>
+    </div>
+  </section>
+
+  <!-- ② 5ステップ -->
+  <section>
+    <div class="sec-head"><div class="sec-num">2</div><h2>題材を決めるたびに毎回回す5ステップ</h2></div>
+    <p class="sec-note">上から順に通す。下に行くほど候補が絞られ、最後に題材が残る。</p>
+
+    <div class="flow">
+      <div class="step">
+        <div class="dot">1</div>
+        <div class="panel">
+          <h3>種キーワードを出す</h3>
+          <ul><li>決めたクラスター内で「○○ 仕組み／なぜ／裏側」を10〜20個ざっくり書き出す</li></ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">2</div>
+        <div class="panel">
+          <h3>疑問を大量収穫（キーワードプール化）</h3>
+          <ul>
+            <li>ラッコキーワード／Googleサジェスト／「他の人はこちらも質問」／Yahoo!知恵袋</li>
+            <li>「人が実際に検索している具体的な問い」を100個単位で集める</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">3</div>
+        <div class="panel">
+          <h3>需要フィルタ</h3>
+          <ul><li>キーワードプランナーでボリュームを確認 → 月10未満（ゼロ需要）を捨てる</li></ul>
+        </div>
+      </div>
+
+      <div class="step key">
+        <div class="dot">4</div>
+        <div class="panel">
+          <h3>競合フィルタ<span class="tag-key">最重要・ここで大半が脱落</span></h3>
+          <ul>
+            <li>残ったKWを実際に検索し、上位10件を目視</li>
+            <li><span class="ok">残す</span>：個人ブログ・知恵袋・古い／薄い記事が混じる弱いSERP</li>
+            <li><span class="ng">捨てる</span>：大手・公式・専門辞典・YMYL・AI概要で完結する問い</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">5</div>
+        <div class="panel">
+          <h3>論点ギャップの把握 ＋ 5指標ジャッジ</h3>
+          <ul>
+            <li>ラッコの見出し抽出で上位記事の構成を一覧 →「誰も答えてない論点」を発見</li>
+            <li>下の5指標で○×。<b>3つ以上○なら採用</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="goal"><span class="star">★</span> ここで初めて「題材」が確定する <span class="star">★</span></div>
+  </section>
+
+  <!-- 5指標 -->
+  <section>
+    <div class="sec-head"><div class="sec-num">3</div><h2>Go / No-go 判定（5指標スコア）</h2></div>
+    <p class="sec-note">○が3つ以上で Go、2つ以下は書かない。機械的に回してハズレ記事に工数を使わない。</p>
+    <table>
+      <tr><th style="width:34px;">#</th><th>チェック</th><th>○の条件</th><th>使うツール</th></tr>
+      <tr><td class="num">1</td><td>需要がある</td><td>検索ボリューム月10以上（ゼロ需要は書かない）</td><td>キーワードプランナー</td></tr>
+      <tr><td class="num">2</td><td>競合が弱い</td><td>上位10件に個人ブログ・知恵袋・古い／薄い記事が混じる</td><td>SERP目視</td></tr>
+      <tr><td class="num">3</td><td>差別化が1つある</td><td>上位に“無い”独自要素（実測・取材・図解・最新）を出せる</td><td>見出し抽出＋自分の手</td></tr>
+      <tr><td class="num">4</td><td>AI概要に殺されない</td><td>AI概要で完結せずクリックが残る（体験・比較・現地系は◎）</td><td>SERP目視</td></tr>
+      <tr><td class="num">5</td><td>クラスターに属す</td><td>既存の塊に内部リンクでつながる（孤立ネタは後回し）</td><td>キーワードマップ</td></tr>
+    </table>
+    <div class="note"><b>注意：</b>健康・医療・お金（YMYL）は #2 が永久に×になりやすいので、原則そもそも候補に入れない。</div>
+  </section>
+
+  <!-- ツール -->
+  <section>
+    <div class="sec-head"><div class="sec-num">4</div><h2>使うツール（無料中心スタック）</h2></div>
+    <p class="sec-note">新規のうちは無料中心で十分。ahrefs等は60本を超えて拡大期に入ってからで遅くない。</p>
+    <table>
+      <tr><th>場面</th><th>ツール</th><th>役割</th><th>費用</th></tr>
+      <tr><td rowspan="4" class="pri">発掘・判断<br>（書く前）</td><td>ラッコキーワード</td><td>サジェスト網羅・関連質問・上位記事の見出し抽出</td><td>無料〜990円/月</td></tr>
+      <tr><td>Googleサジェスト＋他の人はこちらも質問</td><td>生の疑問・派生KW</td><td>無料</td></tr>
+      <tr><td>キーワードプランナー</td><td>検索ボリュームの帯を確認</td><td>無料</td></tr>
+      <tr><td>SERPの目視</td><td class="ok">競合の強さ判定（最重要）</td><td>無料</td></tr>
+      <tr><td rowspan="2" class="pri">作成支援</td><td>ラッコ 見出し抽出</td><td>上位の構成一覧→足りてない論点を発見</td><td>無料〜</td></tr>
+      <tr><td>ChatGPT / Claude</td><td>構成・共起語・推敲の叩き台（本文丸投げは禁止）</td><td>無料〜</td></tr>
+      <tr><td rowspan="3" class="pri">計測<br>（出した後）</td><td>Google Search Console</td><td class="ok">当たり判定の本丸（表示回数・順位・CTR）</td><td>無料・必須</td></tr>
+      <tr><td>GA4</td><td>流入・回遊・滞在</td><td>無料</td></tr>
+      <tr><td>順位チェッカー（GRC等）</td><td>狙いKWの順位を自動記録</td><td>数百〜2000円/月</td></tr>
+    </table>
+  </section>
+
+  <!-- 題材決定後 -->
+  <section>
+    <div class="sec-head"><div class="sec-num">5</div><h2>題材が決まったあと（参考）</h2></div>
+    <p class="sec-note">題材確定後の執筆〜改善まで。当たり判定はここで回す。</p>
+    <table>
+      <tr><th style="width:40px;"></th><th>やること</th></tr>
+      <tr><td class="num">A</td><td>STEP5で見つけた論点を <b>一次情報（取材／実測／写真）</b> で埋める方針を決める</td></tr>
+      <tr><td class="num">B</td><td>構成をAIで叩き台 → 一次情報を人が注入して執筆（狙いKWはタイトル前半＋冒頭3行で結論）</td></tr>
+      <tr><td class="num">C</td><td>公開 → サイトマップ更新 → Search Consoleで2〜3ヶ月観測</td></tr>
+      <tr><td class="num">D</td><td>掲載順位11〜20位の“惜しい記事”をリライト（新規より効率が高い）＋伸びてるクラスターに翌月集中</td></tr>
+    </table>
+    <div class="note"><b>期待値：</b>新規ドメインは成果まで3〜6ヶ月。最初は順位より「インデックスされたか／表示回数が伸びているか」を見る。60本（約3ヶ月）で勝ちパターンが見えてくる。</div>
+  </section>
+
+  <footer>
+    にわたまくえすと SEO運用マニュアル ／ 第1クラスター：身近な仕組みの裏側<br>
+    題材は「フィルタを通過した順」で決まる。
+  </footer>
+
+</div>
+</body>
+</html>
